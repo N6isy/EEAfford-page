@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding</title>
+  <meta name="description" content="EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding (AAAI 2027)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314284b'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='10' cy='16' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='16' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='10' cy='22' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='22' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%23c5d3e8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span>EEAfford</span>
+        <span class="brand-badge">AAAI 2027</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#abstract">Abstract</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#viewer">Interactive</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Kept typography & navy design, static regular point-cloud grid background -->
+    <section class="hero" aria-label="Paper header">
+      <canvas id="hero-pointcloud" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-pill">AAAI 2027</span>
+          <span>Accepted · Camera-Ready</span>
+        </div>
+
+        <h1 class="hero-title">
+          EEAfford: A Benchmark for<br />
+          <span class="accent-word">Multi-End-Effector</span> 3D Affordance Grounding
+        </h1>
+
+        <div class="authors">
+          Zeqi Liu<sup>1,2</sup><span class="author-sep">·</span>Rongjiang Zhu<sup>1,2</sup><span class="author-sep">·</span>Junyu Chen<sup>1</sup><span class="author-sep">·</span>Shuo Yang<sup>2*</sup><span class="author-sep">·</span>Xinxiao Wu<sup>1,2*</sup>
+        </div>
+
+        <div class="affiliations">
+          <div><sup>1</sup>Beijing Laboratory of Intelligent Information Technology, School of Computer Science and Technology, Beijing Institute of Technology</div>
+          <div><sup>2</sup>Guangdong Provincial Laboratory of Machine Perception and Intelligent Computing, Shenzhen MSU-BIT University</div>
+          <div><sup>*</sup>Corresponding authors: <a href="mailto:yangshuo@smbu.edu.cn">yangshuo@smbu.edu.cn</a> · <a href="mailto:wuxinxiao@bit.edu.cn">wuxinxiao@bit.edu.cn</a></div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="assets/EEAfford_AAAI2027.pdf" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Paper
+          </a>
+
+          <a class="btn" href="https://github.com/N6isy/EEAfford" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            Code
+          </a>
+
+          <a class="btn" href="https://huggingface.co/datasets/liuzhuoqing/EEAfford-Dataset" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Dataset
+          </a>
+
+          <a class="btn" href="https://huggingface.co/liuzhuoqing/EEAfford-EECF-Net" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Checkpoints
+          </a>
+
+          <a class="btn" href="#citation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+            BibTeX
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser Figure 1 (original paper figure) -->
+    <section class="section teaser-section">
+      <div class="container container-narrow">
+        <figure class="figure-frame reveal">
+          <img src="assets/figures/fig1_comparison.png" alt="Comparison of conventional single-region grounding and multi-end-effector grounding on the same knife point cloud." />
+          <figcaption>
+            <strong>Figure 1.</strong> Comparison of conventional single-region grounding and multi-end-effector grounding on the same knife point cloud. (a) The conventional source dataset provides a single grasp-affordance mask. (b) For the task <em>lift</em>, EEAfford provides an end-effector-specific target mask and feasibility state for each candidate type. Point clouds are subsampled for visualization only.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Abstract (verbatim from paper) -->
+    <section class="section section-tight" id="abstract">
+      <div class="container container-text reveal">
+        <h2 class="section-heading">Abstract</h2>
+        <p class="abstract-text">
+          Existing methods for 3D affordance grounding typically assume a fixed end-effector and predict only a single object region relevant to a specific task. However, in real-world robotic manipulation scenarios, different end-effectors may need to interact with different regions of the same object, and for certain end-effectors, there may be no valid manipulation targets for a given task. Existing benchmarks typically provide only a single target region for each object-task pair, failing to support the joint evaluation of multiple candidate end-effectors for practical applications. In this paper, we propose a new task, <em>multi-end-effector 3D affordance grounding</em>, which requires predicting a point-level affordance mask and a feasibility score for each candidate end-effector. To address this task, we construct the End-Effector Affordance Benchmark (EEAfford), containing four common end-effector types, 1,558 objects, five manipulation tasks, and 24,928 aligned object-task-end-effector records. Of these, 6,816 are feasible records with valid target regions, whereas 18,112 are infeasible records with empty target masks. We provide a compact reference model, EECF-Net, built upon PointNeXt, and evaluate the impact of key design choices through controlled variants. Experimental results demonstrate the importance of modeling both &ldquo;where each end-effector can act&rdquo; and &ldquo;whether a valid target exists&rdquo; for multi-end-effector robotic manipulation. The code is available at <a href="https://github.com/N6isy/EEAfford" target="_blank" rel="noopener noreferrer">https://github.com/N6isy/EEAfford</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Benchmark (Original Figures 2 & 3 + Tables 1 & 2) -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <div class="container-text center-block reveal">
+          <h2 class="section-heading">Benchmark</h2>
+          <p class="section-text">
+            We construct EEAfford by aligning end-effector-specific affordance masks and feasibility labels under the same object-task condition, consisting of two stages: source and scope alignment and record-level supervision.
+          </p>
+        </div>
+
+        <figure class="figure-frame reveal">
+          <img src="assets/figures/fig2_pipeline.png" alt="The pipeline for EEAfford data generation." />
+          <figcaption>
+            <strong>Figure 2.</strong> The pipeline for EEAfford data generation. Source and scope alignment filters source objects and selects the retained task-end-effector combinations. Record-level supervision then annotates each retained record with either an end-effector-specific target mask or an infeasibility label.
+          </figcaption>
+        </figure>
+
+        <figure class="figure-frame reveal" style="margin-top:32px;">
+          <img src="assets/figures/fig3_statistics.png" alt="EEAfford dataset characteristics." />
+          <figcaption>
+            <strong>Figure 3.</strong> EEAfford dataset characteristics. <strong>(a)</strong> Feasibility rate across task-end-effector combinations. Hatched cells denote combinations outside the benchmark scope. <strong>(b)</strong> Distribution of mask area among feasible records, measured over the 2,048 input points. <strong>(c)</strong> Mean pairwise mask IoU on object-task pairs where both end-effectors are feasible.
+          </figcaption>
+        </figure>
+
+        <!-- Table 1: Dataset comparison -->
+        <div class="table-block reveal">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="academic-table">
+                <thead>
+                  <tr>
+                    <th>Dataset</th>
+                    <th class="num">3D<br />objects</th>
+                    <th class="num">Native<br />annotations</th>
+                    <th class="ctr">External<br />query</th>
+                    <th class="ctr">Point-level<br />mask</th>
+                    <th class="ctr">Multi-EE<br />support</th>
+                    <th class="ctr">EE<br />feasibility</th>
+                    <th class="ctr">Aligned EE<br />masks</th>
+                    <th class="ctr">Explicit<br />negatives</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PartNet (Mo et al. 2019)</td>
+                    <td class="num">26,671</td>
+                    <td class="num">573,585</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                  </tr>
+                  <tr>
+                    <td>3D AffordanceNet (Deng et al. 2021)</td>
+                    <td class="num">22,949</td>
+                    <td class="num">56,307</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                  </tr>
+                  <tr>
+                    <td>PIADv2/GREAT (Shao et al. 2025)</td>
+                    <td class="num">38,889</td>
+                    <td class="num">38,889</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                  </tr>
+                  <tr>
+                    <td>LASO (Li et al. 2024)</td>
+                    <td class="num">8,434</td>
+                    <td class="num">19,751</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                  </tr>
+                  <tr>
+                    <td>GAPartNet (Geng et al. 2023)</td>
+                    <td class="num">1,166</td>
+                    <td class="num">8,489</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-yes">&check;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                    <td class="ctr mark-no">&times;</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td><strong>EEAfford (ours)</strong></td>
+                    <td class="num">1,558</td>
+                    <td class="num">24,928</td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                    <td class="ctr mark-yes"><strong>&check;</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="table-caption">
+            <strong>Table 1.</strong> Comparison with representative object-level 3D part, affordance, and grounding datasets (EE: end-effector).
+          </p>
+        </div>
+
+        <!-- Table 2: Dataset statistics -->
+        <div class="table-block reveal" style="max-width:520px;margin-left:auto;margin-right:auto;">
+          <div class="table-card">
+            <table class="academic-table compact-table">
+              <thead>
+                <tr>
+                  <th>Statistic</th>
+                  <th class="num">Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Objects</td><td class="num">1,558</td></tr>
+                <tr><td>Categories</td><td class="num">40</td></tr>
+                <tr><td>Manipulation tasks</td><td class="num">5</td></tr>
+                <tr><td>End-effector types</td><td class="num">4</td></tr>
+                <tr><td>Object-task pairs</td><td class="num">7,790</td></tr>
+                <tr><td>Object-task-end-effector records</td><td class="num">24,928</td></tr>
+                <tr><td class="indent">Feasible records</td><td class="num">6,816</td></tr>
+                <tr><td class="indent">Infeasible records</td><td class="num">18,112</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption">
+            <strong>Table 2.</strong> Dataset statistics of EEAfford.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Real 3D Point Cloud Preview (train/val examples only) -->
+    <section class="section section-alt" id="viewer">
+      <div class="container container-narrow reveal">
+        <div class="container-text center-block">
+          <h2 class="section-heading">Interactive Examples</h2>
+          <p class="section-text">
+            Drag to rotate real subsampled point clouds (task: <em>lift</em>) and switch candidate end-effectors.
+          </p>
+        </div>
+
+        <div class="viewer-card">
+          <div class="viewer-controls">
+            <div class="pill-group" role="tablist" aria-label="Object selector">
+              <button class="pill active" type="button" data-obj="suitcase">Suitcase</button>
+              <button class="pill" type="button" data-obj="kettle">Kettle</button>
+              <button class="pill" type="button" data-obj="mug">Mug</button>
+              <button class="pill" type="button" data-obj="scissors">Scissors</button>
+            </div>
+            <div class="viewer-status" id="viewer-status">Feasible</div>
+          </div>
+
+          <div class="viewer-stage">
+            <canvas id="real-pc-canvas" aria-label="Interactive 3D object point cloud viewer"></canvas>
+            <div class="viewer-hint">Drag to rotate · Scroll disabled</div>
+          </div>
+
+          <div class="ee-bar" role="tablist" aria-label="End-effector selector">
+            <button class="ee-btn active" type="button" data-ee="0">
+              <span class="ee-dot" style="background:#0072b2;"></span>
+              Gripper
+            </button>
+            <button class="ee-btn" type="button" data-ee="1">
+              <span class="ee-dot" style="background:#e69f00;"></span>
+              Suction
+            </button>
+            <button class="ee-btn" type="button" data-ee="2">
+              <span class="ee-dot" style="background:#009e73;"></span>
+              Hook
+            </button>
+            <button class="ee-btn" type="button" data-ee="3">
+              <span class="ee-dot" style="background:#cc79a7;"></span>
+              Dex. hand
+            </button>
+          </div>
+        </div>
+        <p class="figure-note">
+          Subsampled visualization-only examples from the train/validation splits (no held-out evaluation samples; not a downloadable dataset release).
+        </p>
+      </div>
+    </section>
+
+    <!-- Method (Original Figure 4 + brief paper intro, NO equations) -->
+    <section class="section" id="method">
+      <div class="container container-narrow">
+        <div class="container-text center-block reveal">
+          <h2 class="section-heading">EECF-Net</h2>
+          <p class="section-text">
+            We propose EECF-Net, a PointNeXt-based reference model consisting of a point-cloud encoder, a task encoder, an end-effector encoder, a point-query compatibility module, and separate localization and feasibility branches. The point-cloud encoder extracts point-level geometric features and global object representations, while the query encoder combines task and end-effector representations into candidate queries for mask prediction and feasibility estimation.
+          </p>
+        </div>
+
+        <figure class="figure-frame figure-compact reveal">
+          <img src="assets/figures/fig4_eecf_net.png" alt="Overview of EECF-Net." />
+          <figcaption>
+            <strong>Figure 4.</strong> Overview of EECF-Net.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Experiments (Original Figure 5 + Tables 3 & 4, NO progress bars or extra commentary) -->
+    <section class="section section-alt" id="experiments">
+      <div class="container">
+        <div class="container-text center-block reveal">
+          <h2 class="section-heading">Experiments</h2>
+        </div>
+
+        <figure class="figure-frame reveal">
+          <img src="assets/figures/fig5_qualitative.png" alt="Qualitative EECF-Net outputs across object-task and end-effector combinations." />
+          <figcaption>
+            <strong>Figure 5.</strong> Qualitative EECF-Net outputs across object&ndash;task and end-effector combinations, showing ground-truth (GT) and predicted (Pred) masks, point-level IoU, and feasibility decisions. FR indicates false rejection, and <em>p</em> denotes the predicted feasibility probability.
+          </figcaption>
+        </figure>
+
+        <!-- Table 3: Main results -->
+        <div class="table-block reveal" style="max-width:880px;margin-left:auto;margin-right:auto;">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="academic-table">
+                <thead>
+                  <tr class="group-row">
+                    <th rowspan="2" style="text-align:left;vertical-align:bottom;">Method</th>
+                    <th colspan="2">Localization</th>
+                    <th colspan="4">Feasibility</th>
+                  </tr>
+                  <tr>
+                    <th class="ctr">U-mIoU&uarr;</th>
+                    <th class="ctr">G-mIoU&uarr;</th>
+                    <th class="ctr">F1&uarr;</th>
+                    <th class="ctr">AUPRC&uarr;</th>
+                    <th class="ctr">FAR&darr;</th>
+                    <th class="ctr">FRR&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>OpenAD-adapted</td>
+                    <td class="ctr">58.2</td>
+                    <td class="ctr">51.7</td>
+                    <td class="ctr">78.2</td>
+                    <td class="ctr">84.9</td>
+                    <td class="ctr">10.5</td>
+                    <td class="ctr">15.7</td>
+                  </tr>
+                  <tr>
+                    <td>All-at-Once</td>
+                    <td class="ctr">57.2</td>
+                    <td class="ctr">52.5</td>
+                    <td class="ctr">76.9</td>
+                    <td class="ctr">84.6</td>
+                    <td class="ctr">9.5</td>
+                    <td class="ctr">18.0</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td><strong>EECF-Net</strong></td>
+                    <td class="ctr"><strong>61.0</strong></td>
+                    <td class="ctr"><strong>54.4</strong></td>
+                    <td class="ctr"><strong>80.1</strong></td>
+                    <td class="ctr"><strong>86.8</strong></td>
+                    <td class="ctr"><strong>9.3</strong></td>
+                    <td class="ctr"><strong>13.7</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="table-caption">
+            <strong>Table 3.</strong> Comparison of EECF-Net with OpenAD-adapted and All-at-Once on EEAfford. The best performance in each column is highlighted in <strong>bold</strong>.
+          </p>
+        </div>
+
+        <!-- Table 4: Controlled variants -->
+        <div class="table-block reveal" style="max-width:880px;margin-left:auto;margin-right:auto;">
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="academic-table">
+                <thead>
+                  <tr class="group-row">
+                    <th rowspan="2" style="text-align:left;vertical-align:bottom;">Setting</th>
+                    <th colspan="2">Localization</th>
+                    <th colspan="4">Feasibility</th>
+                  </tr>
+                  <tr>
+                    <th class="ctr">U-mIoU&uarr;</th>
+                    <th class="ctr">G-mIoU&uarr;</th>
+                    <th class="ctr">F1&uarr;</th>
+                    <th class="ctr">AUPRC&uarr;</th>
+                    <th class="ctr">FAR&darr;</th>
+                    <th class="ctr">FRR&darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No-EE</td>
+                    <td class="ctr">51.8</td>
+                    <td class="ctr">46.2</td>
+                    <td class="ctr">69.4</td>
+                    <td class="ctr">74.9</td>
+                    <td class="ctr">21.6</td>
+                    <td class="ctr"><strong>12.2</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Task-Union</td>
+                    <td class="ctr">45.3</td>
+                    <td class="ctr">42.8</td>
+                    <td class="ctr">77.6</td>
+                    <td class="ctr">84.2</td>
+                    <td class="ctr">10.0</td>
+                    <td class="ctr">15.5</td>
+                  </tr>
+                  <tr>
+                    <td>Mask-Statistics</td>
+                    <td class="ctr">60.5</td>
+                    <td class="ctr"><strong>57.0</strong></td>
+                    <td class="ctr">70.9</td>
+                    <td class="ctr">74.8</td>
+                    <td class="ctr">16.8</td>
+                    <td class="ctr">19.8</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td><strong>EECF-Net</strong></td>
+                    <td class="ctr"><strong>61.0</strong></td>
+                    <td class="ctr">54.4</td>
+                    <td class="ctr"><strong>80.1</strong></td>
+                    <td class="ctr"><strong>86.8</strong></td>
+                    <td class="ctr"><strong>9.3</strong></td>
+                    <td class="ctr">13.7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="table-caption">
+            <strong>Table 4.</strong> Comparison of EECF-Net with No-EE, Task-Union and Mask-Statistics on EEAfford. The best performance in each column is highlighted in <strong>bold</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="section section-tight" id="citation">
+      <div class="container container-narrow reveal">
+        <div class="citation-header">
+          <h2 class="section-heading" style="margin:0;">Citation</h2>
+          <button class="citation-copy" type="button" id="bibtex-copy-btn">Copy BibTeX</button>
+        </div>
+        <div class="citation-box">
+          <pre id="bibtex-text">@inproceedings{liu2027eeafford,
+  title     = {EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding},
+  author    = {Liu, Zeqi and Zhu, Rongjiang and Chen, Junyu and Yang, Shuo and Wu, Xinxiao},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container-narrow">
+      <p>
+        This work was supported by the Shenzhen Science and Technology Program under Grant No. JCYJ20241202130548062, Guangdong Provincial Key Area Project of General Universities under Grant No. 2025ZDZX3049 and Grant No. 2024ZDZX1017.
+      </p>
+      <p style="margin-top:8px;">
+        Code: <a href="https://github.com/N6isy/EEAfford" target="_blank" rel="noopener noreferrer">github.com/N6isy/EEAfford</a> · Dataset: <a href="https://huggingface.co/datasets/liuzhuoqing/EEAfford-Dataset" target="_blank" rel="noopener noreferrer">HuggingFace</a> · Checkpoints: <a href="https://huggingface.co/liuzhuoqing/EEAfford-EECF-Net" target="_blank" rel="noopener noreferrer">HuggingFace</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/demo_pointclouds.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
