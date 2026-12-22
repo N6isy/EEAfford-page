@@ -6,7 +6,7 @@
   <title>EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding</title>
   <meta name="description" content="EEAfford: A Benchmark for Multi-End-Effector 3D Affordance Grounding (AAAI 2027)." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314284b'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='10' cy='16' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='16' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='10' cy='22' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='16' cy='22' r='2' fill='%23c5d3e8'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%23c5d3e8'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222b" />
 </head>
 <body>
   <!-- Minimal Sticky Navigation -->
@@ -59,7 +59,7 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="assets/EEAfford_AAAI2027.pdf" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" href="assets/EEAfford_AAAI2027.pdf?v=20261222c" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span data-i18n="btn.paper">Paper</span>
           </a>
@@ -91,7 +91,7 @@
     <section class="section teaser-section">
       <div class="container container-narrow">
         <figure class="figure-frame reveal">
-          <img src="assets/figures/fig1_comparison.png" alt="Comparison of conventional single-region grounding and multi-end-effector grounding on the same knife point cloud." />
+          <img src="assets/figures/fig1_comparison.png?v=20261222c" alt="Comparison of conventional single-region grounding and multi-end-effector grounding on the same knife point cloud." />
           <figcaption data-i18n-html="fig1.caption">
             <strong>Figure 1.</strong> Comparison of conventional single-region grounding and multi-end-effector grounding on the same knife point cloud. (a) The conventional source dataset provides a single grasp-affordance mask. (b) For the task <em>lift</em>, EEAfford provides an end-effector-specific target mask and feasibility state for each candidate type. Point clouds are subsampled for visualization only.
           </figcaption>
@@ -120,14 +120,14 @@
         </div>
 
         <figure class="figure-frame reveal">
-          <img src="assets/figures/fig2_pipeline.png" alt="The pipeline for EEAfford data generation." />
+          <img src="assets/figures/fig2_pipeline.png?v=20261222c" alt="The pipeline for EEAfford data generation." />
           <figcaption data-i18n-html="fig2.caption">
             <strong>Figure 2.</strong> The pipeline for EEAfford data generation. Source and scope alignment filters source objects and selects the retained task-end-effector combinations. Record-level supervision then annotates each retained record with either an end-effector-specific target mask or an infeasibility label.
           </figcaption>
         </figure>
 
         <figure class="figure-frame reveal" style="margin-top:32px;">
-          <img src="assets/figures/fig3_statistics.png" alt="EEAfford dataset characteristics." />
+          <img src="assets/figures/fig3_statistics.png?v=20261222c" alt="EEAfford dataset characteristics." />
           <figcaption data-i18n-html="fig3.caption">
             <strong>Figure 3.</strong> EEAfford dataset characteristics. <strong>(a)</strong> Feasibility rate across task-end-effector combinations. Hatched cells denote combinations outside the benchmark scope. <strong>(b)</strong> Distribution of mask area among feasible records, measured over the 2,048 input points. <strong>(c)</strong> Mean pairwise mask IoU on object-task pairs where both end-effectors are feasible.
           </figcaption>
@@ -318,7 +318,7 @@
         </div>
 
         <figure class="figure-frame figure-compact reveal">
-          <img src="assets/figures/fig4_eecf_net.png" alt="Overview of EECF-Net." />
+          <img src="assets/figures/fig4_eecf_net.png?v=20261222c" alt="Overview of EECF-Net." />
           <figcaption data-i18n-html="fig4.caption">
             <strong>Figure 4.</strong> Overview of EECF-Net.
           </figcaption>
@@ -334,7 +334,7 @@
         </div>
 
         <figure class="figure-frame reveal">
-          <img src="assets/figures/fig5_qualitative.png" alt="Qualitative EECF-Net outputs across object-task and end-effector combinations." />
+          <img src="assets/figures/fig5_qualitative.png?v=20261222c" alt="Qualitative EECF-Net outputs across object-task and end-effector combinations." />
           <figcaption data-i18n-html="fig5.caption">
             <strong>Figure 5.</strong> Qualitative EECF-Net outputs across object&ndash;task and end-effector combinations, showing ground-truth (GT) and predicted (Pred) masks, point-level IoU, and feasibility decisions. FR indicates false rejection, and <em>p</em> denotes the predicted feasibility probability.
           </figcaption>
@@ -497,7 +497,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/demo_pointclouds.js"></script>
-  <script src="script.js"></script>
+  <script src="assets/demo_pointclouds.js?v=20261222b"></script>
+  <script src="script.js?v=20261222b"></script>
 </body>
 </html>
