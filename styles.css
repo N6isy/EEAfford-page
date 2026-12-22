@@ -164,6 +164,32 @@ button {
   font-weight: 600;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lang-toggle {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--navy-tint);
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.lang-toggle:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+
 /* Hero Section (kept typography & colors, static regular point grid) */
 .hero {
   position: relative;
